@@ -26,7 +26,7 @@ export class Room {
     if (request.headers.get("Upgrade") !== "websocket") return new Response("WebSocket required", { status: 426 });
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
-    server.accept();
+    this.ctx.acceptWebSocket(server);
     const id = crypto.randomUUID();
     server.serializeAttachment({ id, name: "玩家" });
     server.send(JSON.stringify({ type: "hello", id }));
